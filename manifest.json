@@ -1,0 +1,24 @@
+{
+  "name": "Box Gift",
+  "short_name": "Box Gift",
+  "description": "موقع هدايا إلكتروني احترافي",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "https://i.postimg.cc/nVjDxvnK/20251111-151558.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://i.postimg.cc/nVjDxvnK/20251111-151558.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

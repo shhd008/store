@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Box Gift 🎁 - موقع الهدايا الأول</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.9);
+            --accent-color: #4fc3f7;
+            --success-color: #66bb6a;
+            --danger-color: #ef5350;
+            --whatsapp-color: #25D366;
+            --facebook-color: #1877F2;
+            --gmail-color: #EA4335;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--primary-gradient);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .toast {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            animation: slideIn 0.3s ease-out;
+            min-width: 300px;
+        }
+        
+        .toast.success {
+            border-color: var(--success-color);
+        }
+        
+        .toast-icon {
+            font-size: 2rem;
+            color: var(--success-color);
+        }
+        
+        .toast-message {
+            flex: 1;
+            font-weight: 600;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            cursor: pointer;
+            user-select: none;
+            background: linear-gradient(135deg, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            width: 45px;
+            height: 45px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+        }
+        
+        .icon-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 300px;
+            height: 100vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-left: 2px solid var(--glass-border);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            padding: 30px 20px;
+        }
+        
+        .sidebar.open {
+            right: 0;
+        }
+        
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .sidebar-overlay.open {
+            display: block;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .welcome-screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .welcome-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 50px;
+            color: var(--text-secondary);
+        }
+        
+        .shop-btn {
+            padding: 20px 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(79, 195, 247, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .shop-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(79, 195, 247, 0.6);
+        }
+        
+        .social-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 50;
+        }
+        
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-btn.whatsapp {
+            background: var(--whatsapp-color);
+        }
+        
+        .social-btn.facebook {
+            background: var(--facebook-color);
+        }
+        
+        .social-btn.gmail {
+            background: var(--gmail-color);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .slider-container {
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+        
+        .slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 10px;
+            scrollbar-width: none;
+            scroll-behavior: smooth;
+        }
+        
+        .slider::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .slider-item {
+            min-width: 250px;
+            scroll-snap-align: start;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .slider-item.highlight {
+            animation: pulse 0.8s ease-in-out;
+            transform: scale(1.05);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 15px 50px rgba(79, 195, 247, 0.8); }
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 100px;
+        }
+        
+        .product-card {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .product-card.highlighted {
+            animation: highlightPulse 1s ease-in-out;
+        }
+        
+        @keyframes highlightPulse {
+            0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 20px 60px rgba(79, 195, 247, 0.9); border-color: var(--accent-color); }
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .product-image.active {
+            opacity: 1;
+        }
+        
+        .image-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .image-nav:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .image-nav.prev {
+            right: 10px;
+        }
+        
+        .image-nav.next {
+            left: 10px;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            max-height: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            line-height: 1.4;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: flex-end;
+        }
+        
+        .price-after {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #ffd700;
+        }
+        
+        .price-before {
+            font-size: 1.2rem;
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: rgba(239, 83, 80, 0.3);
+            color: white;
+        }
+        
+        .btn-success {
+            background: rgba(102, 187, 106, 0.3);
+            color: white;
+            border-color: var(--success-color);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .modal.open {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .image-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .image-input-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .image-input-row input {
+            flex: 1;
+        }
+        
+        .remove-image-btn {
+            padding: 8px 12px;
+            background: var(--danger-color);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .add-image-btn {
+            padding: 10px 20px;
+            background: var(--success-color);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        th {
+            background: rgba(255, 255, 255, 0.05);
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 30px;
+            color: white;
+        }
+        
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .social-buttons {
+                gap: 12px;
+            }
+            
+            .social-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toast-container" id="toast-container"></div>
+    
+    <div id="app">
+        <!-- Welcome Page -->
+        <div id="welcome-page" class="page active">
+            <div class="welcome-screen">
+                <div class="welcome-title">🎁 BOX GIFT</div>
+                <div class="welcome-subtitle">أفضل موقع للهدايا الإلكترونية</div>
+                <button class="shop-btn" onclick="navigateTo('products')" data-testid="button-shop-now">تسوق الآن</button>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/+201008719681?text=مرحباً، أريد التعرف على المنتجات أكثر" target="_blank" class="social-btn whatsapp" data-testid="link-whatsapp">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1BaFx1d9gC/" target="_blank" class="social-btn facebook" data-testid="link-facebook">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="mailto:box.gift.com@gmail.com" class="social-btn gmail" data-testid="link-gmail">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Products Page -->
+        <div id="products-page" class="page">
+            <div class="container">
+                <header class="header glass-card">
+                    <div class="header-content">
+                        <div class="logo" id="logo" data-testid="logo">🎁 BOX GIFT</div>
+                        <div class="header-icons">
+                            <div class="icon-btn" onclick="toggleSidebar()" data-testid="button-menu">☰</div>
+                            <div class="icon-btn" onclick="navigateTo('cart')" data-testid="button-cart-icon">
+                                🛒
+                                <span class="badge" id="cart-badge" data-testid="badge-cart">0</span>
+                            </div>
+                            <div class="icon-btn" onclick="navigateTo('favorites')" data-testid="button-favorites-icon">
+                                ❤️
+                                <span class="badge" id="favorites-badge" data-testid="badge-favorites">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="slider-container glass-card" style="padding: 20px; margin-bottom: 30px;">
+                    <h2 style="margin-bottom: 20px; font-size: 1.5rem;">🔥 منتجاتنا المميزة</h2>
+                    <div class="slider" id="products-slider" data-testid="slider-products"></div>
+                </div>
+
+                <div class="products-grid" id="products-grid" data-testid="grid-products"></div>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/+201008719681?text=مرحباً، أريد التعرف على المنتجات أكثر" target="_blank" class="social-btn whatsapp">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1BaFx1d9gC/" target="_blank" class="social-btn facebook">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="mailto:box.gift.com@gmail.com" class="social-btn gmail">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Cart Page -->
+        <div id="cart-page" class="page">
+            <div class="container">
+                <header class="header glass-card">
+                    <div class="header-content">
+                        <div class="logo" onclick="navigateTo('products')" data-testid="logo-cart">🎁 BOX GIFT</div>
+                        <div class="header-icons">
+                            <div class="icon-btn" onclick="toggleSidebar()" data-testid="button-menu-cart">☰</div>
+                        </div>
+                    </div>
+                </header>
+
+                <h1 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem;">🛒 سلة التسوق</h1>
+
+                <div id="cart-content" data-testid="cart-content"></div>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/+201008719681?text=مرحباً، أريد التعرف على المنتجات أكثر" target="_blank" class="social-btn whatsapp">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1BaFx1d9gC/" target="_blank" class="social-btn facebook">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="mailto:box.gift.com@gmail.com" class="social-btn gmail">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Favorites Page -->
+        <div id="favorites-page" class="page">
+            <div class="container">
+                <header class="header glass-card">
+                    <div class="header-content">
+                        <div class="logo" onclick="navigateTo('products')" data-testid="logo-favorites">🎁 BOX GIFT</div>
+                        <div class="header-icons">
+                            <div class="icon-btn" onclick="toggleSidebar()" data-testid="button-menu-favorites">☰</div>
+                        </div>
+                    </div>
+                </header>
+
+                <h1 style="text-align: center; margin-bottom: 30px; font-size: 2.5rem;">❤️ المفضلة</h1>
+
+                <div id="favorites-content" data-testid="favorites-content"></div>
+            </div>
+            
+            <div class="social-buttons">
+                <a href="https://wa.me/+201008719681?text=مرحباً، أريد التعرف على المنتجات أكثر" target="_blank" class="social-btn whatsapp">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                </a>
+                <a href="https://www.facebook.com/share/1BaFx1d9gC/" target="_blank" class="social-btn facebook">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="mailto:box.gift.com@gmail.com" class="social-btn gmail">
+                    <svg viewBox="0 0 24 24" fill="white" width="32" height="32"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Admin Login Page -->
+        <div id="admin-login-page" class="page">
+            <div class="container" style="display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+                <div class="glass-card" style="padding: 40px; max-width: 450px; width: 100%;">
+                    <h1 style="text-align: center; margin-bottom: 30px; font-size: 2rem;">🔐 تسجيل دخول الأدمن</h1>
+                    
+                    <div class="form-group">
+                        <label class="form-label">اسم المستخدم</label>
+                        <input type="text" id="admin-username" class="form-input" placeholder="admin.panel.secure@system.app" data-testid="input-admin-username">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">كلمة المرور</label>
+                        <input type="password" id="admin-password" class="form-input" placeholder="كلمة المرور" data-testid="input-admin-password">
+                    </div>
+                    
+                    <button class="btn btn-primary" style="width: 100%;" onclick="adminLogin()" data-testid="button-admin-login">تسجيل الدخول</button>
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" onclick="navigateTo('products')" data-testid="button-back-to-products">العودة للمنتجات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Page -->
+        <div id="admin-dashboard-page" class="page">
+            <div class="container">
+                <header class="header glass-card">
+                    <div class="header-content">
+                        <div class="logo" data-testid="logo-admin">🎁 BOX GIFT - لوحة التحكم</div>
+                        <div class="header-icons">
+                            <div class="icon-btn" onclick="toggleAdminSidebar()" data-testid="button-admin-menu">☰</div>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="admin-content"></div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+        <div class="sidebar" id="sidebar">
+            <h2 style="margin-bottom: 30px; font-size: 1.8rem;">القائمة</h2>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="navigateTo('products'); closeSidebar();" data-testid="link-sidebar-products">🏠 الرئيسية</a></li>
+                <li><a href="#" onclick="navigateTo('cart'); closeSidebar();" data-testid="link-sidebar-cart">🛒 السلة <span id="sidebar-cart-count"></span></a></li>
+                <li><a href="#" onclick="navigateTo('favorites'); closeSidebar();" data-testid="link-sidebar-favorites">❤️ المفضلة <span id="sidebar-favorites-count"></span></a></li>
+            </ul>
+        </div>
+
+        <!-- Admin Sidebar -->
+        <div class="sidebar-overlay" id="admin-sidebar-overlay" onclick="closeAdminSidebar()"></div>
+        <div class="sidebar" id="admin-sidebar">
+            <h2 style="margin-bottom: 30px; font-size: 1.8rem;">لوحة التحكم</h2>
+            <ul class="sidebar-menu">
+                <li><a href="#" onclick="showAdminSection('stats'); closeAdminSidebar();" data-testid="link-admin-stats">📊 الإحصائيات</a></li>
+                <li><a href="#" onclick="showAdminSection('manage'); closeAdminSidebar();" data-testid="link-admin-manage">📦 إدارة المنتجات</a></li>
+                <li><a href="#" onclick="showAdminSection('add'); closeAdminSidebar();" data-testid="link-admin-add">➕ إضافة منتج</a></li>
+                <li><a href="#" onclick="showAdminSection('settings'); closeAdminSidebar();" data-testid="link-admin-settings">⚙️ الإعدادات</a></li>
+                <li><a href="#" onclick="adminLogout(); closeAdminSidebar();" data-testid="link-admin-logout">🚪 تسجيل خروج</a></li>
+            </ul>
+        </div>
+
+        <!-- Order Modal -->
+        <div class="modal" id="order-modal">
+            <div class="modal-content">
+                <h2 class="modal-title">📋 معلومات الطلب</h2>
+                <form id="order-form">
+                    <div class="form-group">
+                        <label class="form-label">الاسم</label>
+                        <input type="text" id="order-name" class="form-input" required placeholder="أدخل اسمك" data-testid="input-order-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" id="order-phone" class="form-input" required placeholder="01XXXXXXXXX" data-testid="input-order-phone">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الواتساب</label>
+                        <input type="tel" id="order-whatsapp" class="form-input" required placeholder="01XXXXXXXXX" data-testid="input-order-whatsapp">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">العنوان بالتفصيل</label>
+                        <textarea id="order-address" class="form-input" required placeholder="أدخل عنوانك الكامل" data-testid="textarea-order-address"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" data-testid="button-submit-order">📤 إرسال الطلب</button>
+                    <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="closeOrderModal()" data-testid="button-cancel-order">إلغاء</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = localStorage.getItem('session_id') || generateSessionId();
+        let products = [];
+        let cart = [];
+        let favorites = [];
+        let adminToken = sessionStorage.getItem('admin_token');
+        let currentOrderProduct = null;
+        let productImageIntervals = {};
+
+        function generateSessionId() {
+            const id = 'session_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
+            localStorage.setItem('session_id', id);
+            return id;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <div class="toast-icon">✓</div>
+                <div class="toast-message">${message}</div>
+            `;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => container.removeChild(toast), 300);
+            }, 2000);
+        }
+
+        function navigateTo(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(page + '-page').classList.add('active');
+            
+            if (page === 'products') loadProducts();
+            if (page === 'cart') loadCart();
+            if (page === 'favorites') loadFavorites();
+            if (page === 'admin-dashboard') loadAdminDashboard();
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebar-overlay').classList.toggle('open');
+            updateSidebarCounts();
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('sidebar-overlay').classList.remove('open');
+        }
+
+        function toggleAdminSidebar() {
+            document.getElementById('admin-sidebar').classList.toggle('open');
+            document.getElementById('admin-sidebar-overlay').classList.toggle('open');
+        }
+
+        function closeAdminSidebar() {
+            document.getElementById('admin-sidebar').classList.remove('open');
+            document.getElementById('admin-sidebar-overlay').classList.remove('open');
+        }
+
+        function updateSidebarCounts() {
+            document.getElementById('sidebar-cart-count').textContent = cart.length ? `(${cart.length})` : '';
+            document.getElementById('sidebar-favorites-count').textContent = favorites.length ? `(${favorites.length})` : '';
+        }
+
+        function updateBadges() {
+            document.getElementById('cart-badge').textContent = cart.length;
+            document.getElementById('favorites-badge').textContent = favorites.length;
+        }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    products = data.products;
+                    displayProducts();
+                    displaySlider();
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        function displaySlider() {
+            const slider = document.getElementById('products-slider');
+            const shuffled = [...products].sort(() => Math.random() - 0.5);
+            
+            slider.innerHTML = shuffled.slice(0, 10).map(product => `
+                <div class="slider-item glass-card" onclick="scrollToProduct(${product.id})" data-testid="slider-item-${product.id}" id="slider-item-${product.id}">
+                    <img src="${product.images && product.images[0] || 'https://via.placeholder.com/250'}" 
+                         style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 10px;" 
+                         alt="${product.name}">
+                    <div style="font-weight: 700; margin-bottom: 5px;">${product.name}</div>
+                    <div style="color: #ffd700; font-weight: 700;">${product.price_after} جنيه</div>
+                </div>
+            `).join('');
+        }
+
+        function scrollToProduct(productId) {
+            const element = document.getElementById('product-' + productId);
+            const sliderItem = document.getElementById('slider-item-' + productId);
+            
+            if (sliderItem) {
+                sliderItem.classList.add('highlight');
+                setTimeout(() => sliderItem.classList.remove('highlight'), 800);
+            }
+            
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.classList.add('highlighted');
+                setTimeout(() => element.classList.remove('highlighted'), 1000);
+            }
+        }
+
+        function displayProducts() {
+            const grid = document.getElementById('products-grid');
+            
+            grid.innerHTML = products.map(product => {
+                const images = product.images && product.images.length > 0 ? product.images : ['https://via.placeholder.com/400'];
+                const hasMultipleImages = images.length > 1;
+                
+                return `
+                <div class="product-card glass-card" id="product-${product.id}" data-testid="card-product-${product.id}">
+                    <div class="product-image-container">
+                        ${images.map((img, idx) => `
+                            <img src="${img}" 
+                                 class="product-image ${idx === 0 ? 'active' : ''}" 
+                                 data-product-id="${product.id}"
+                                 data-image-index="${idx}"
+                                 alt="${product.name}">
+                        `).join('')}
+                        ${hasMultipleImages ? `
+                            <div class="image-nav prev" onclick="changeImage(${product.id}, 'prev')">‹</div>
+                            <div class="image-nav next" onclick="changeImage(${product.id}, 'next')">›</div>
+                        ` : ''}
+                    </div>
+                    <div class="product-title">${product.name}</div>
+                    <div class="product-description">${product.description || 'منتج مميز'}</div>
+                    <div class="product-price">
+                        <div class="price-after">${product.price_after} جنيه</div>
+                        ${product.price_before ? `<div class="price-before">${product.price_before} جنيه</div>` : ''}
+                    </div>
+                    <div class="product-actions">
+                        <button class="btn btn-primary" onclick="openOrderModal(${product.id})" data-testid="button-order-${product.id}">
+                            📞 اطلب الآن
+                        </button>
+                        <button class="btn btn-secondary" onclick="addToCart(${product.id})" data-testid="button-add-cart-${product.id}">
+                            🛒 أضف للسلة
+                        </button>
+                        <button class="btn btn-secondary" onclick="toggleFavorite(${product.id})" 
+                                id="fav-btn-${product.id}" 
+                                data-testid="button-favorite-${product.id}">
+                            ${isFavorite(product.id) ? '❤️' : '🤍'} المفضلة
+                        </button>
+                    </div>
+                </div>
+            `}).join('');
+            
+            products.forEach(product => {
+                if (product.images && product.images.length > 1) {
+                    startImageRotation(product.id, product.images.length);
+                }
+            });
+        }
+
+        function changeImage(productId, direction) {
+            const images = document.querySelectorAll(`[data-product-id="${productId}"]`);
+            let currentIndex = 0;
+            images.forEach((img, idx) => {
+                if (img.classList.contains('active')) {
+                    currentIndex = idx;
+                    img.classList.remove('active');
+                }
+            });
+            
+            if (direction === 'next') {
+                currentIndex = (currentIndex + 1) % images.length;
+            } else {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+            }
+            
+            images[currentIndex].classList.add('active');
+            
+            if (productImageIntervals[productId]) {
+                clearInterval(productImageIntervals[productId]);
+                startImageRotation(productId, images.length);
+            }
+        }
+
+        function startImageRotation(productId, imageCount) {
+            if (productImageIntervals[productId]) {
+                clearInterval(productImageIntervals[productId]);
+            }
+            
+            productImageIntervals[productId] = setInterval(() => {
+                changeImage(productId, 'next');
+            }, 3000);
+        }
+
+        function openOrderModal(productId) {
+            currentOrderProduct = products.find(p => p.id === productId);
+            document.getElementById('order-modal').classList.add('open');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('order-modal').classList.remove('open');
+            document.getElementById('order-form').reset();
+            currentOrderProduct = null;
+        }
+
+        document.getElementById('order-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('order-name').value;
+            const phone = document.getElementById('order-phone').value;
+            const whatsapp = document.getElementById('order-whatsapp').value;
+            const address = document.getElementById('order-address').value;
+            
+            let message = `مرحباً، أريد طلب المنتج التالي:\n\n`;
+            message += `📦 المنتج: ${currentOrderProduct.name}\n`;
+            message += `💰 السعر: ${currentOrderProduct.price_after} جنيه\n\n`;
+            message += `👤 الاسم: ${name}\n`;
+            message += `📞 الهاتف: ${phone}\n`;
+            message += `📱 الواتساب: ${whatsapp}\n`;
+            message += `📍 العنوان: ${address}`;
+            
+            const whatsappUrl = `https://wa.me/+201008719681?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            await fetch('/api/orders/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    session_id: sessionId,
+                    customer_name: name,
+                    customer_phone: phone,
+                    customer_whatsapp: whatsapp,
+                    customer_address: address,
+                    products: [currentOrderProduct],
+                    total_price: currentOrderProduct.price_after
+                })
+            });
+            
+            closeOrderModal();
+            showToast('تم إرسال الطلب بنجاح! ✓');
+        });
+
+        async function addToCart(productId) {
+            try {
+                const response = await fetch('/api/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId, session_id: sessionId })
+                });
+                
+                if (response.ok) {
+                    await loadCartData();
+                    updateBadges();
+                    showToast('تم إضافة المنتج للسلة ✓');
+                }
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+            }
+        }
+
+        async function toggleFavorite(productId) {
+            try {
+                const response = await fetch('/api/favorites/toggle', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId, session_id: sessionId })
+                });
+                
+                if (response.ok) {
+                    await loadFavoritesData();
+                    updateBadges();
+                    const btn = document.getElementById('fav-btn-' + productId);
+                    if (btn) {
+                        const isFav = isFavorite(productId);
+                        btn.innerHTML = isFav ? '❤️ المفضلة' : '🤍 المفضلة';
+                        showToast(isFav ? 'تم إضافة المنتج للمفضلة ✓' : 'تم إزالة المنتج من المفضلة');
+                    }
+                }
+            } catch (error) {
+                console.error('Error toggling favorite:', error);
+            }
+        }
+
+        function isFavorite(productId) {
+            return favorites.some(f => f.id === productId);
+        }
+
+        async function loadCartData() {
+            try {
+                const response = await fetch('/api/cart?session_id=' + sessionId);
+                const data = await response.json();
+                if (data.status === 'success') {
+                    cart = data.cart;
+                }
+            } catch (error) {
+                console.error('Error loading cart:', error);
+            }
+        }
+
+        async function loadFavoritesData() {
+            try {
+                const response = await fetch('/api/favorites?session_id=' + sessionId);
+                const data = await response.json();
+                if (data.status === 'success') {
+                    favorites = data.favorites;
+                }
+            } catch (error) {
+                console.error('Error loading favorites:', error);
+            }
+        }
+
+        async function loadCart() {
+            await loadCartData();
+            updateBadges();
+            
+            const content = document.getElementById('cart-content');
+            
+            if (cart.length === 0) {
+                content.innerHTML = `
+                    <div class="glass-card empty-state">
+                        <div class="empty-icon">🛒</div>
+                        <div class="empty-title">السلة فارغة</div>
+                        <p style="margin-top: 10px;">ابدأ بإضافة منتجات للسلة!</p>
+                        <button class="btn btn-primary" style="margin-top: 20px;" onclick="navigateTo('products')">تصفح المنتجات</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price_after * item.quantity), 0);
+            
+            content.innerHTML = `
+                <div class="glass-card" style="padding: 30px; margin-bottom: 20px;">
+                    <h2 style="margin-bottom: 20px;">المنتجات (${cart.length})</h2>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        ${cart.map(item => `
+                            <div class="glass-card" style="padding: 20px; display: flex; gap: 20px; align-items: center;">
+                                <img src="${item.images && item.images[0] || 'https://via.placeholder.com/100'}" 
+                                     style="width: 100px; height: 100px; object-fit: cover; border-radius: 10px;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 5px;">${item.name}</div>
+                                    <div style="color: #ffd700; font-weight: 700;">${item.price_after} جنيه × ${item.quantity}</div>
+                                </div>
+                                <button class="btn btn-danger" onclick="removeFromCart(${item.product_id})" data-testid="button-remove-cart-${item.product_id}">
+                                    🗑️ حذف
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,0.2);">
+                        <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: 700; margin-bottom: 20px;">
+                            <span>الإجمالي:</span>
+                            <span style="color: #ffd700;">${total.toFixed(2)} جنيه</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="orderAll()" data-testid="button-order-all">
+                            📞 اطلب الكل الآن
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function removeFromCart(productId) {
+            try {
+                const response = await fetch('/api/cart/remove', {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product_id: productId, session_id: sessionId })
+                });
+                
+                if (response.ok) {
+                    await loadCart();
+                    showToast('تم حذف المنتج من السلة');
+                }
+            } catch (error) {
+                console.error('Error removing from cart:', error);
+            }
+        }
+
+        function orderAll() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('open');
+            
+            document.getElementById('order-form').onsubmit = async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('order-name').value;
+                const phone = document.getElementById('order-phone').value;
+                const whatsapp = document.getElementById('order-whatsapp').value;
+                const address = document.getElementById('order-address').value;
+                
+                let message = `مرحباً، أريد طلب المنتجات التالية:\n\n`;
+                cart.forEach((item, index) => {
+                    message += `${index + 1}. 📦 ${item.name}\n   💰 ${item.price_after} جنيه × ${item.quantity}\n\n`;
+                });
+                
+                const total = cart.reduce((sum, item) => sum + (item.price_after * item.quantity), 0);
+                message += `💵 الإجمالي: ${total.toFixed(2)} جنيه\n\n`;
+                message += `👤 الاسم: ${name}\n`;
+                message += `📞 الهاتف: ${phone}\n`;
+                message += `📱 الواتساب: ${whatsapp}\n`;
+                message += `📍 العنوان: ${address}`;
+                
+                const whatsappUrl = `https://wa.me/+201008719681?text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+                
+                await fetch('/api/orders/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        customer_name: name,
+                        customer_phone: phone,
+                        customer_whatsapp: whatsapp,
+                        customer_address: address,
+                        products: cart,
+                        total_price: total
+                    })
+                });
+                
+                closeOrderModal();
+                await fetch('/api/cart/clear?session_id=' + sessionId, { method: 'DELETE' });
+                await loadCart();
+                showToast('تم إرسال الطلب بنجاح! ✓');
+            };
+        }
+
+        async function loadFavorites() {
+            await loadFavoritesData();
+            updateBadges();
+            
+            const content = document.getElementById('favorites-content');
+            
+            if (favorites.length === 0) {
+                content.innerHTML = `
+                    <div class="glass-card empty-state">
+                        <div class="empty-icon">❤️</div>
+                        <div class="empty-title">لا توجد مفضلة</div>
+                        <p style="margin-top: 10px;">ابدأ بإضافة منتجات للمفضلة!</p>
+                        <button class="btn btn-primary" style="margin-top: 20px;" onclick="navigateTo('products')">تصفح المنتجات</button>
+                    </div>
+                `;
+                return;
+            }
+            
+            content.innerHTML = `
+                <div class="glass-card" style="padding: 30px;">
+                    <h2 style="margin-bottom: 20px;">المنتجات المفضلة (${favorites.length})</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                        ${favorites.map(item => `
+                            <div class="glass-card" style="padding: 20px;">
+                                <img src="${item.images && item.images[0] || 'https://via.placeholder.com/300'}" 
+                                     style="width: 100%; height: 200px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+                                <div style="font-weight: 700; font-size: 1.2rem; margin-bottom: 10px;">${item.name}</div>
+                                <div style="color: #ffd700; font-weight: 700; margin-bottom: 15px;">${item.price_after} جنيه</div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-primary" style="flex: 1;" onclick="addToCart(${item.id})" data-testid="button-add-to-cart-${item.id}">
+                                        🛒 أضف للسلة
+                                    </button>
+                                    <button class="btn btn-danger" onclick="toggleFavorite(${item.id}); loadFavorites();" data-testid="button-remove-favorite-${item.id}">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        let logoHoldTimer;
+        let logoHoldDuration = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const logo = document.getElementById('logo');
+            if (logo) {
+                logo.addEventListener('mousedown', startLogoHold);
+                logo.addEventListener('mouseup', endLogoHold);
+                logo.addEventListener('mouseleave', endLogoHold);
+                logo.addEventListener('touchstart', startLogoHold);
+                logo.addEventListener('touchend', endLogoHold);
+            }
+        });
+
+        function startLogoHold() {
+            logoHoldDuration = 0;
+            logoHoldTimer = setInterval(() => {
+                logoHoldDuration += 100;
+                if (logoHoldDuration >= 5000) {
+                    navigateTo('admin-login');
+                    endLogoHold();
+                }
+            }, 100);
+        }
+
+        function endLogoHold() {
+            clearInterval(logoHoldTimer);
+            logoHoldDuration = 0;
+        }
+
+        async function adminLogin() {
+            const username = document.getElementById('admin-username').value;
+            const password = document.getElementById('admin-password').value;
+            
+            try {
+                const response = await fetch('/api/admin/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    adminToken = data.token;
+                    sessionStorage.setItem('admin_token', adminToken);
+                    navigateTo('admin-dashboard');
+                    showAdminSection('stats');
+                    showToast('تم تسجيل الدخول بنجاح ✓');
+                } else {
+                    showToast('بيانات الدخول غير صحيحة ❌');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast('حدث خطأ في تسجيل الدخول ❌');
+            }
+        }
+
+        function adminLogout() {
+            adminToken = null;
+            sessionStorage.removeItem('admin_token');
+            navigateTo('products');
+            showToast('تم تسجيل الخروج بنجاح');
+        }
+
+        async function loadAdminDashboard() {
+            if (!adminToken) {
+                navigateTo('admin-login');
+                return;
+            }
+        }
+
+        async function showAdminSection(section) {
+            const content = document.getElementById('admin-content');
+            
+            if (section === 'stats') {
+                await showAdminStats(content);
+            } else if (section === 'manage') {
+                await showManageProducts(content);
+            } else if (section === 'add') {
+                showAddProduct(content);
+            } else if (section === 'settings') {
+                showSettings(content);
+            }
+        }
+
+        async function showAdminStats(content) {
+            try {
+                const response = await fetch('/api/admin/stats', {
+                    headers: { 'X-Admin-Token': adminToken }
+                });
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const stats = data.stats;
+                    
+                    content.innerHTML = `
+                        <h2 style="margin-bottom: 20px; font-size: 2rem;">📊 الإحصائيات</h2>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">📦</div>
+                                <div class="stat-value">${stats.total_products}</div>
+                                <div class="stat-label">المنتجات</div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">📋</div>
+                                <div class="stat-value">${stats.total_orders}</div>
+                                <div class="stat-label">الطلبات</div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">❤️</div>
+                                <div class="stat-value">${stats.total_favorites}</div>
+                                <div class="stat-label">المفضلة</div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">🛒</div>
+                                <div class="stat-value">${stats.total_cart_items}</div>
+                                <div class="stat-label">السلة</div>
+                            </div>
+                            <div class="stat-card glass-card">
+                                <div class="stat-icon">👁️</div>
+                                <div class="stat-value">${stats.total_views}</div>
+                                <div class="stat-label">المشاهدات</div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card" style="padding: 30px; margin-bottom: 20px;">
+                            <h3 style="margin-bottom: 20px; font-size: 1.5rem;">🔥 أعلى المنتجات طلباً</h3>
+                            <canvas id="topProductsChart" style="max-height: 400px;"></canvas>
+                        </div>
+                        
+                        <div class="glass-card" style="padding: 30px;">
+                            <h3 style="margin-bottom: 20px; font-size: 1.5rem;">📋 آخر النشاطات</h3>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>النشاط</th>
+                                        <th>المنتج</th>
+                                        <th>التاريخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.recent_logs.slice(0, 10).map(log => `
+                                        <tr>
+                                            <td>${log.action}</td>
+                                            <td>${log.product_name || '-'}</td>
+                                            <td>${new Date(log.created_at).toLocaleString('ar-EG')}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                    
+                    setTimeout(() => {
+                        const ctx = document.getElementById('topProductsChart');
+                        if (ctx && data.top_products.length > 0) {
+                            new Chart(ctx, {
+                                type: 'bar',
+                                data: {
+                                    labels: data.top_products.slice(0, 10).map(p => p.name),
+                                    datasets: [{
+                                        label: 'عدد مرات الإضافة للسلة',
+                                        data: data.top_products.slice(0, 10).map(p => parseInt(p.cart_count)),
+                                        backgroundColor: 'rgba(79, 195, 247, 0.8)',
+                                        borderColor: 'rgba(79, 195, 247, 1)',
+                                        borderWidth: 2,
+                                        borderRadius: 8
+                                    }]
+                                },
+                                options: {
+                                    responsive: true,
+                                    maintainAspectRatio: true,
+                                    plugins: {
+                                        legend: { 
+                                            display: true,
+                                            labels: { color: 'white', font: { size: 14 } }
+                                        }
+                                    },
+                                    scales: {
+                                        y: {
+                                            beginAtZero: true,
+                                            ticks: { 
+                                                color: 'white',
+                                                stepSize: 1
+                                            },
+                                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                                        },
+                                        x: {
+                                            ticks: { color: 'white' },
+                                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function showManageProducts(content) {
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    content.innerHTML = `
+                        <h2 style="margin-bottom: 20px; font-size: 2rem;">📦 إدارة المنتجات</h2>
+                        
+                        <div class="glass-card" style="padding: 30px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>المنتج</th>
+                                        <th>السعر</th>
+                                        <th>الفئة</th>
+                                        <th>إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.products.map(product => `
+                                        <tr>
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 15px;">
+                                                    <img src="${product.images && product.images[0] || 'https://via.placeholder.com/50'}" 
+                                                         style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                                    <span>${product.name}</span>
+                                                </div>
+                                            </td>
+                                            <td>${product.price_after} جنيه</td>
+                                            <td>${product.category || '-'}</td>
+                                            <td>
+                                                <button class="btn btn-secondary" style="padding: 8px 15px; margin-left: 5px;" 
+                                                        onclick='editProduct(${JSON.stringify(product).replace(/'/g, "&#39;")})' 
+                                                        data-testid="button-edit-${product.id}">
+                                                    ✏️ تعديل
+                                                </button>
+                                                <button class="btn btn-danger" style="padding: 8px 15px;" 
+                                                        onclick="deleteProduct(${product.id})" 
+                                                        data-testid="button-delete-${product.id}">
+                                                    🗑️ حذف
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        function showAddProduct(content) {
+            content.innerHTML = `
+                <h2 style="margin-bottom: 20px; font-size: 2rem;">➕ إضافة منتج جديد</h2>
+                
+                <div class="glass-card" style="padding: 30px; max-width: 600px;">
+                    <form id="add-product-form">
+                        <div class="form-group">
+                            <label class="form-label">اسم المنتج</label>
+                            <input type="text" id="product-name" class="form-input" required placeholder="مثال: هدية VIP">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الوصف</label>
+                            <textarea id="product-description" class="form-input" placeholder="وصف المنتج بالتفصيل"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">السعر قبل الخصم</label>
+                            <input type="number" id="product-price-before" class="form-input" step="0.01" placeholder="مثال: 200">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">السعر بعد الخصم</label>
+                            <input type="number" id="product-price-after" class="form-input" required step="0.01" placeholder="مثال: 150">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الفئة</label>
+                            <input type="text" id="product-category" class="form-input" placeholder="مثال: هدايا رجالية">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الصور</label>
+                            <div class="image-input-group" id="image-inputs">
+                                <div class="image-input-row">
+                                    <input type="url" class="form-input image-url-input" placeholder="https://example.com/image.jpg">
+                                </div>
+                            </div>
+                            <button type="button" class="add-image-btn" onclick="addImageInput()" style="margin-top: 10px; width: 100%;">
+                                ➕ إضافة صورة جديدة
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" data-testid="button-submit-product">
+                            ➕ إضافة المنتج
+                        </button>
+                        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="showAdminSection('manage')" data-testid="button-cancel-add">
+                            إلغاء
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            document.getElementById('add-product-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const imageInputs = document.querySelectorAll('.image-url-input');
+                const images = Array.from(imageInputs)
+                    .map(input => input.value.trim())
+                    .filter(url => url);
+                
+                const productData = {
+                    name: document.getElementById('product-name').value,
+                    description: document.getElementById('product-description').value,
+                    price_before: parseFloat(document.getElementById('product-price-before').value) || null,
+                    price_after: parseFloat(document.getElementById('product-price-after').value),
+                    category: document.getElementById('product-category').value,
+                    images: images
+                };
+                
+                try {
+                    const response = await fetch('/api/products', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Admin-Token': adminToken
+                        },
+                        body: JSON.stringify(productData)
+                    });
+                    
+                    if (response.ok) {
+                        showToast('تم إضافة المنتج بنجاح! ✓');
+                        showAdminSection('manage');
+                    } else {
+                        showToast('حدث خطأ في إضافة المنتج ❌');
+                    }
+                } catch (error) {
+                    console.error('Error adding product:', error);
+                    showToast('حدث خطأ في إضافة المنتج ❌');
+                }
+            });
+        }
+
+        function addImageInput() {
+            const container = document.getElementById('image-inputs');
+            const row = document.createElement('div');
+            row.className = 'image-input-row';
+            row.innerHTML = `
+                <input type="url" class="form-input image-url-input" placeholder="https://example.com/image.jpg">
+                <button type="button" class="remove-image-btn" onclick="this.parentElement.remove()">🗑️</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function editProduct(product) {
+            const content = document.getElementById('admin-content');
+            
+            content.innerHTML = `
+                <h2 style="margin-bottom: 20px; font-size: 2rem;">✏️ تعديل المنتج</h2>
+                
+                <div class="glass-card" style="padding: 30px; max-width: 600px;">
+                    <form id="edit-product-form">
+                        <div class="form-group">
+                            <label class="form-label">اسم المنتج</label>
+                            <input type="text" id="edit-product-name" class="form-input" required value="${product.name}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الوصف</label>
+                            <textarea id="edit-product-description" class="form-input">${product.description || ''}</textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">السعر قبل الخصم</label>
+                            <input type="number" id="edit-product-price-before" class="form-input" step="0.01" value="${product.price_before || ''}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">السعر بعد الخصم</label>
+                            <input type="number" id="edit-product-price-after" class="form-input" required step="0.01" value="${product.price_after}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الفئة</label>
+                            <input type="text" id="edit-product-category" class="form-input" value="${product.category || ''}">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">الصور</label>
+                            <div class="image-input-group" id="edit-image-inputs">
+                                ${product.images && product.images.length > 0 ? product.images.map(img => `
+                                    <div class="image-input-row">
+                                        <input type="url" class="form-input image-url-input" value="${img}">
+                                        <button type="button" class="remove-image-btn" onclick="this.parentElement.remove()">🗑️</button>
+                                    </div>
+                                `).join('') : `
+                                    <div class="image-input-row">
+                                        <input type="url" class="form-input image-url-input" placeholder="https://example.com/image.jpg">
+                                    </div>
+                                `}
+                            </div>
+                            <button type="button" class="add-image-btn" onclick="addEditImageInput()" style="margin-top: 10px; width: 100%;">
+                                ➕ إضافة صورة جديدة
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" data-testid="button-update-product">
+                            ✅ حفظ التعديلات
+                        </button>
+                        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="showAdminSection('manage')">
+                            إلغاء
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            document.getElementById('edit-product-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const imageInputs = document.querySelectorAll('#edit-image-inputs .image-url-input');
+                const images = Array.from(imageInputs)
+                    .map(input => input.value.trim())
+                    .filter(url => url);
+                
+                const productData = {
+                    name: document.getElementById('edit-product-name').value,
+                    description: document.getElementById('edit-product-description').value,
+                    price_before: parseFloat(document.getElementById('edit-product-price-before').value) || null,
+                    price_after: parseFloat(document.getElementById('edit-product-price-after').value),
+                    category: document.getElementById('edit-product-category').value,
+                    images: images
+                };
+                
+                try {
+                    const response = await fetch('/api/products/' + product.id, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Admin-Token': adminToken
+                        },
+                        body: JSON.stringify(productData)
+                    });
+                    
+                    if (response.ok) {
+                        showToast('تم تحديث المنتج بنجاح! ✓');
+                        showAdminSection('manage');
+                    } else {
+                        showToast('حدث خطأ في تحديث المنتج ❌');
+                    }
+                } catch (error) {
+                    console.error('Error updating product:', error);
+                    showToast('حدث خطأ في تحديث المنتج ❌');
+                }
+            });
+        }
+
+        function addEditImageInput() {
+            const container = document.getElementById('edit-image-inputs');
+            const row = document.createElement('div');
+            row.className = 'image-input-row';
+            row.innerHTML = `
+                <input type="url" class="form-input image-url-input" placeholder="https://example.com/image.jpg">
+                <button type="button" class="remove-image-btn" onclick="this.parentElement.remove()">🗑️</button>
+            `;
+            container.appendChild(row);
+        }
+
+        async function deleteProduct(productId) {
+            if (!confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/products/' + productId, {
+                    method: 'DELETE',
+                    headers: { 'X-Admin-Token': adminToken }
+                });
+                
+                if (response.ok) {
+                    showToast('تم حذف المنتج بنجاح! ✓');
+                    showAdminSection('manage');
+                } else {
+                    showToast('حدث خطأ في حذف المنتج ❌');
+                }
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showToast('حدث خطأ في حذف المنتج ❌');
+            }
+        }
+
+        function showSettings(content) {
+            content.innerHTML = `
+                <h2 style="margin-bottom: 20px; font-size: 2rem;">⚙️ الإعدادات</h2>
+                
+                <div class="glass-card" style="padding: 30px; max-width: 600px;">
+                    <h3 style="margin-bottom: 20px; font-size: 1.5rem;">تغيير بيانات الدخول</h3>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">اسم المستخدم الجديد</label>
+                            <input type="text" id="new-username" class="form-input" required placeholder="admin.panel.secure@system.app">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">كلمة المرور الجديدة</label>
+                            <input type="password" id="new-password" class="form-input" required placeholder="كلمة المرور الجديدة">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" data-testid="button-update-credentials">
+                            💾 حفظ التغييرات
+                        </button>
+                    </form>
+                </div>
+            `;
+            
+            document.getElementById('settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const username = document.getElementById('new-username').value;
+                const password = document.getElementById('new-password').value;
+                
+                try {
+                    const response = await fetch('/api/admin/update-credentials', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Admin-Token': adminToken
+                        },
+                        body: JSON.stringify({ username, password })
+                    });
+                    
+                    if (response.ok) {
+                        showToast('تم تحديث بيانات الدخول بنجاح! ✓');
+                        document.getElementById('settings-form').reset();
+                    } else {
+                        showToast('حدث خطأ في تحديث البيانات ❌');
+                    }
+                } catch (error) {
+                    console.error('Error updating credentials:', error);
+                    showToast('حدث خطأ في تحديث البيانات ❌');
+                }
+            });
+        }
+
+        (async function init() {
+            await loadCartData();
+            await loadFavoritesData();
+            updateBadges();
+        })();
+    </script>
+</body>
+</html>
